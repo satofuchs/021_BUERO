@@ -3,6 +3,7 @@
   --font: "Neue Haas Grotesk", "Neue Haas Grotesk Text Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --text-size: clamp(17px, 1.55vw, 21px);
   --small-size: 12px;
+  --journal-note-size: 14px;
   --content-width: 760px;
 }
 * { box-sizing: border-box; }
@@ -59,7 +60,13 @@ button { font: inherit; }
 .journal-body > p { margin: 0 0 1.25em; font-family: "Times New Roman", Times, serif; font-size: clamp(17px, 1.65vw, 19px); line-height: 1.48; font-weight: 400; }
 .article-figure { position: relative; width: 100%; margin: 2.3em 0; }
 .article-figure img { display: block; width: 100%; height: auto; }
-.article-figure figcaption { display: none; }
+.article-figure figcaption {
+  display: block;
+  font: 400 var(--journal-note-size)/1.35 var(--font);
+  margin-top: 8px;
+  color: #111;
+  overflow-wrap: anywhere;
+}
 
 /* About und Contact. */
 .info-section { padding: 85px 24px; background: #fff; color: #111; }
@@ -179,4 +186,248 @@ footer.legal-footer a:hover {
 .person-details .qualification { margin: 0 0 .7em; }
 .person-details .bio { margin: 0; }
 @media (max-width: 700px) {
+}
+
+
+/* Journal: centered text, independent left margin gallery */
+
+.article-figure.portrait { width: 75%; }
+
+@media (min-width: 1200px) {
+
+.article-inner {
+  width: min(100%, 820px);
+  margin-inline: auto;
+}
+
+/* Lauftext Desktop */
+.journal-body > p {
+  font-weight: 400;
+  color: #222;
+  font-size: 19px;
+}
+
+/* Bildunterschriften Desktop */
+.article-figure figcaption {
+  color: #888;
+}
+
+  .journal-body {
+    position: relative;
+    display: flow-root;
+  }
+
+  .journal-body[data-layout="margin"] > .article-figure {
+    position: absolute;
+    left: var(--gallery-left, -200px);
+    top: var(--gallery-top, 0px);
+    width: var(--gallery-width, 160px);
+    margin: 0;
+  }
+
+  .journal-body[data-layout="margin"] > .article-figure img {
+    width: 100%;
+    height: auto;
+    max-height: var(--gallery-image-height, none);
+    object-fit: contain;
+    object-position: left top;
+  }
+
+  /* Breite der hochformatigen Randbilder */
+  .journal-body[data-layout="margin"]:not(.gallery-inline) > .article-figure.portrait img {
+    width: 75%;
+  }
+
+  .journal-body.gallery-inline > .article-figure {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    margin: 1.8em 0;
+  }
+
+  .journal-body.gallery-inline > .article-figure.portrait {
+    width: 75%;
+  }
+
+  .journal-body.gallery-inline > .article-figure img {
+    max-height: none;
+  }
+  
+  
+}
+
+/* Journal footnotes: right margin on desktop, endnotes on small screens. */
+.footnote-reference {
+  font-size: .68em;
+  line-height: 0;
+  vertical-align: super;
+  white-space: nowrap;
+}
+.footnote-reference a, .footnote-number {
+  color: inherit;
+  text-decoration: none;
+}
+.footnote-reference a:hover, .footnote-number:hover,
+.footnote-reference a:focus-visible, .footnote-number:focus-visible {
+  text-decoration: underline;
+}
+.footnote-reference a, .journal-footnote { scroll-margin-top: 65px; }
+.journal-footnotes {
+  margin: 2.5em 0 0;
+  font: 400 var(--journal-note-size)/1.35 var(--font);
+}
+.journal-footnote {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px;
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1200px) {
+  .journal-body.notes-in-margin > .journal-footnotes {
+    position: absolute;
+    top: 0;
+    left: var(--notes-left);
+    width: var(--notes-width);
+    margin: 0;
+  }
+  .journal-body.notes-in-margin .journal-footnote {
+    position: absolute;
+    width: 100%;
+    margin: 0;
+  }
+}
+
+/* Journal: Lightbox für Desktop */
+
+@media (min-width: 1200px) {
+  .article-figure img {
+    cursor: pointer;
+  }
+}
+
+.journal-lightbox {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 28px 0 0;
+  border: none;
+  background: transparent;
+
+  width: min(
+    85vw,
+    1000px,
+    calc(80vh * var(--image-ratio, 1.5))
+  );
+
+  max-height: 90vh;
+  overflow: auto;
+  color: #111;
+}
+
+.journal-lightbox::backdrop {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.journal-lightbox img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.journal-lightbox-caption {
+  margin-top: 8px;
+  font: 400 var(--journal-note-size, 14px)/1.35 var(--font);
+  background: transparent;
+}
+
+.journal-lightbox-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+  color: black;
+
+  font: 300 24px/1 var(--font);
+  cursor: pointer;
+
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.journal-lightbox-close:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+.journal-lightbox img:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Journal: Gestaltung auf dem iPhone */
+
+@media (max-width: 700px) {
+
+  /* Lauftext */
+.journal-body > p {
+  font-size: 17px;
+  font-weight: 500;
+  -webkit-text-stroke: 0.1px currentColor;
+}
+
+/* Bildunterschriften in der Standardansicht ausblenden */
+.article-figure figcaption {
+  display: none;
+}
+
+  /* Querformatbilder */
+  .article-figure img {
+    width: 100%;
+  }
+
+  /* Hochformatbilder inklusive Bildunterschrift */
+  .article-figure.portrait {
+    width: 100%;
+  }
+
+  /* Hochformatbilder ohne Bildunterschrift */
+  .article-figure.portrait img {
+    width: 100%;
+  }
+
+}
+
+/* Journal: Lightbox für mobile Geräte */
+
+@media (max-width: 1199px) {
+
+  .journal-lightbox {
+    width: min(
+      92vw,
+      1000px,
+      calc(70dvh * var(--image-ratio, 1.5))
+    );
+
+    max-height: 90dvh;
+    padding-top: 44px;
+  }
+
+  .journal-lightbox-close {
+    width: 44px;
+    height: 44px;
+    text-align: right;
+  }
+
+}
+
+/* Journal: Hyperlinks */
+.journal-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }

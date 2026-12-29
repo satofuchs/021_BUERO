@@ -1,9 +1,17 @@
 {
   "articles": [
     {
+      "id": "030-paneton",
+      "title": "030_PANETÓN",
+      "date": "2026-12-29",
+      "layout": "margin",
+      "distribution": "mixed"
+    },
+    {
       "id": "labor-laurenzentorgasse",
       "title": "Labor Laurenzentorgasse",
-      "date": "2026-11-13"
+      "date": "2026-11-13",
+      "layout": "inline"
     }
   ]
 }
